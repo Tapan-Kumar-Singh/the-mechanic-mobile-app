@@ -1,11 +1,10 @@
-import { WEB_APP_URL } from '@/constants/web-app';
+import { router } from 'expo-router';
+import { useEffect } from 'react';
 
-export default function HomeScreen() {
-  return (
-    <iframe
-      src={WEB_APP_URL}
-      title="The Mechanic"
-      style={{ width: '100%', height: '100%', border: 0 }}
-    />
-  );
+export default function IndexScreen() {
+  useEffect(() => {
+    router.replace('/mobile/welcome');
+  }, []);
+
+  return null;
 }
