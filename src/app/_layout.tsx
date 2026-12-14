@@ -1,19 +1,53 @@
 import { Stack } from 'expo-router';
+import { Image } from 'expo-image';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
+import { StyleSheet, View } from 'react-native';
 
 SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
+  const [showSplash, setShowSplash] = useState(true);
+
   useEffect(() => {
-    SplashScreen.hideAsync();
+    void SplashScreen.hideAsync();
+
+    const timeout = setTimeout(() => {
+      setShowSplash(false);
+    }, 1200);
+
+    return () => clearTimeout(timeout);
   }, []);
 
   return (
     <>
       <StatusBar style="light" />
-      <Stack screenOptions={{ headerShown: false }} />
+      {showSplash ? (
+        <View style={styles.splash}>
+          <Image
+            source={require('../../assets/images/the-mechanic-logo.png')}
+            style={styles.logo}
+            contentFit="contain"
+          />
+        </View>
+      ) : (
+        <Stack screenOptions={{ headerShown: false }} />
+      )}
     </>
   );
 }
+
+const styles = StyleSheet.create({
+  splash: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: '#000000',
+  },
+  logo: {
+    width: '85%',
+    maxWidth: 360,
+    aspectRatio: 665 / 185,
+  },
+});
