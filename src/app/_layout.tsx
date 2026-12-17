@@ -5,6 +5,8 @@ import { StatusBar } from 'expo-status-bar';
 import { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
+import { UpdateGate } from '@/features/app-update/update-gate';
+
 SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
@@ -32,7 +34,10 @@ export default function RootLayout() {
           />
         </View>
       ) : (
-        <Stack screenOptions={{ headerShown: false }} />
+        <>
+          <Stack screenOptions={{ headerShown: false }} />
+          <UpdateGate />
+        </>
       )}
     </>
   );
